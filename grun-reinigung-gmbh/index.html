@@ -1,103 +1,424 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="de">
 <head>
-<meta name="robots" content="noindex, nofollow">
 <meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Grün Reinigung GmbH – Reinigung und Hauswartung in Zürich</title>
+<title>Grün Reinigung GmbH – Reinigung &amp; Hauswartung in Zürich</title>
+<meta name="description" content="Büroreinigung, Praxisreinigung, Fensterreinigung und Hauswartung in Zürich – mit umweltfreundlichen Produkten.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
+:root{
+  --navy:#13254d; --navy-2:#1d3466; --green:#2fae1e; --green-d:#23901a; --green-soft:#e9f6e6;
+  --ink:#1f2a3d; --muted:#5b6678; --line:#e3e8ee; --bg:#ffffff; --bg-2:#f4f7f5;
+  --radius:16px; --shadow:0 10px 30px rgba(19,37,77,.10); --shadow-lg:0 24px 60px rgba(19,37,77,.16);
+}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#1d2b24;background:#f6f8f5;line-height:1.55}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
 a{color:inherit}
-.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
-header{background:#fff;border-bottom:1px solid #e3e9e4;position:sticky;top:0;z-index:5}
-.nav{display:flex;align-items:center;justify-content:space-between;height:66px}
-.logo{font-weight:800;font-size:1.2rem;color:#1f6b3f;letter-spacing:-.01em}
-.logo span{color:#1d2b24;font-weight:600}
-.call{background:#1f6b3f;color:#fff;text-decoration:none;padding:10px 16px;border-radius:8px;font-weight:600;font-size:.95rem}
-.hero{background:linear-gradient(135deg,#1f6b3f 0%,#2f8a55 60%,#7cbf8e 100%);color:#fff;padding:84px 0 92px}
-.hero h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.1;max-width:720px;letter-spacing:-.02em}
-.hero p{margin-top:18px;font-size:1.15rem;max-width:600px;opacity:.94}
-.btns{margin-top:30px;display:flex;gap:12px;flex-wrap:wrap}
-.btn{display:inline-block;padding:14px 22px;border-radius:10px;font-weight:700;text-decoration:none}
-.btn.w{background:#fff;color:#1f6b3f}
-.btn.o{border:2px solid rgba(255,255,255,.8);color:#fff}
-section{padding:70px 0}
-h2{font-size:1.9rem;letter-spacing:-.01em;margin-bottom:10px}
-.lead{color:#4b5d53;max-width:640px;margin-bottom:34px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
-.card{background:#fff;border:1px solid #e3e9e4;border-radius:14px;padding:24px}
-.card .ic{width:42px;height:42px;border-radius:10px;background:#e4f2e8;color:#1f6b3f;display:flex;align-items:center;justify-content:center;font-weight:800;margin-bottom:14px}
-.card h3{font-size:1.1rem;margin-bottom:6px}
-.card p{color:#4b5d53;font-size:.96rem}
-.eco{background:#e9f4ec}
-.eco .row{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}
-.eco ul{list-style:none}
-.eco li{padding:10px 0;border-bottom:1px solid #cfe3d5}
-.form{background:#fff;border:1px solid #e3e9e4;border-radius:16px;padding:30px;display:grid;gap:14px;max-width:620px}
-.form label{font-weight:600;font-size:.92rem}
-.form input,.form select,.form textarea{width:100%;padding:12px;border:1px solid #cdd7d0;border-radius:8px;font:inherit;margin-top:6px}
-.form button{background:#1f6b3f;color:#fff;border:0;padding:14px;border-radius:10px;font-weight:700;font-size:1rem}
-.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
-footer{background:#163d27;color:#d6e6db;padding:34px 0;font-size:.92rem}
-@media(max-width:760px){.eco .row{grid-template-columns:1fr}.call{padding:8px 12px;font-size:.85rem}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+h1,h2,h3{font-family:Montserrat,system-ui,sans-serif;color:var(--navy);line-height:1.12;letter-spacing:-.02em}
+h2{font-size:clamp(1.9rem,3.4vw,2.7rem);font-weight:800}
+.eyebrow{display:inline-block;font-weight:600;font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;color:var(--green-d);margin-bottom:.8rem}
+.lead{color:var(--muted);font-size:1.08rem;max-width:40rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;font-family:Montserrat,sans-serif;font-weight:700;font-size:1rem;
+  padding:.95rem 1.7rem;border-radius:999px;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s,color .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-green{background:var(--green);color:#fff;box-shadow:0 10px 24px rgba(47,174,30,.32)}
+.btn-green:hover{background:var(--green-d);box-shadow:0 14px 30px rgba(47,174,30,.4)}
+.btn-navy{background:var(--navy);color:#fff}
+.btn-navy:hover{background:var(--navy-2)}
+.btn-ghost{border-color:var(--navy);color:var(--navy);background:transparent}
+.btn-ghost:hover{background:var(--navy);color:#fff}
+.btn svg{width:18px;height:18px}
+
+/* Header */
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid transparent;transition:border-color .3s,box-shadow .3s}
+header.scrolled{border-color:var(--line);box-shadow:0 6px 20px rgba(19,37,77,.06)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:76px;gap:1.5rem}
+.logo{font-family:Montserrat,sans-serif;font-weight:800;font-size:1.45rem;color:var(--navy);text-decoration:none;letter-spacing:-.02em;white-space:nowrap}
+.logo span{color:var(--green)}
+.links{display:flex;align-items:center;gap:2rem}
+.links a{text-decoration:none;font-weight:500;color:var(--ink);font-size:.98rem;position:relative}
+.links a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;background:var(--green);transform:scaleX(0);transform-origin:left;transition:transform .25s}
+.links a:not(.btn):hover::after{transform:scaleX(1)}
+.links .btn{padding:.7rem 1.3rem;font-size:.92rem;color:#fff}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.lang button{border:0;background:none;font:600 .8rem Inter,sans-serif;padding:.4rem .7rem;cursor:pointer;color:var(--muted)}
+.lang button.on{background:var(--navy);color:#fff}
+.burger{display:none;background:none;border:0;cursor:pointer;width:44px;height:44px;align-items:center;justify-content:center}
+.burger span,.burger span::before,.burger span::after{display:block;width:24px;height:2.5px;background:var(--navy);border-radius:2px;position:relative;transition:.3s}
+.burger span::before,.burger span::after{content:"";position:absolute;left:0}
+.burger span::before{top:-8px}.burger span::after{top:8px}
+.menu-open .burger span{background:transparent}
+.menu-open .burger span::before{top:0;transform:rotate(45deg)}
+.menu-open .burger span::after{top:0;transform:rotate(-45deg)}
+
+/* Hero */
+.hero{position:relative;overflow:hidden;background:#fff}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);min-height:min(640px,calc(100vh - 76px));align-items:center}
+.hero-text{position:relative;z-index:2;padding:4rem 0 4rem}
+.hero h1{font-size:clamp(2.5rem,5.4vw,4.4rem);font-weight:800;margin-bottom:1.2rem}
+.hero p{font-size:1.15rem;color:var(--ink);max-width:31rem;margin-bottom:2rem}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:.9rem}
+.hero-media{position:absolute;inset:0 0 0 38%;z-index:1}
+.hero-media img{width:100%;height:100%;object-fit:cover;object-position:60% 40%}
+.hero-media::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#fff 0%,rgba(255,255,255,.85) 14%,rgba(255,255,255,0) 42%);z-index:1}
+.hero-badge{position:absolute;right:2.2rem;bottom:2.2rem;z-index:2;background:#fff;border-radius:14px;padding:.9rem 1.1rem;box-shadow:var(--shadow-lg);display:flex;align-items:center;gap:.8rem}
+.hero-badge b{font-family:Montserrat,sans-serif;font-size:1.5rem;color:var(--navy)}
+.hero-badge small{display:block;color:var(--muted);font-size:.8rem;line-height:1.3}
+.stars{color:#f5b301;letter-spacing:1px;font-size:.95rem}
+
+/* Trust strip */
+.strip{background:var(--navy);color:#fff}
+.strip ul{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;padding:1.3rem 0}
+.strip li{display:flex;align-items:center;gap:.7rem;font-size:.95rem;font-weight:500}
+.strip svg{flex:none;width:22px;height:22px;color:#7fdc6f}
+
+/* Sections */
+section.block{padding:6.5rem 0}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;margin-bottom:3rem;flex-wrap:wrap}
+.head .lead{margin-top:.8rem}
+
+/* Services */
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:1.8rem 1.6rem}
+.svc{position:relative;padding-bottom:1.4rem}
+.svc-img{border-radius:var(--radius);overflow:hidden;aspect-ratio:4/3;background:var(--bg-2)}
+.svc-img img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.svc:hover .svc-img img{transform:scale(1.06)}
+.svc-card{position:relative;margin:-3.2rem .9rem 0;background:#fff;border-radius:14px;padding:1.1rem 1.3rem 1.2rem;box-shadow:var(--shadow);border-bottom:4px solid var(--green);transition:transform .3s,box-shadow .3s}
+.svc:hover .svc-card{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.svc-card h3{font-size:1.28rem;font-weight:800;margin-bottom:.35rem}
+.svc-card p{color:var(--muted);font-size:.95rem;line-height:1.5}
+
+/* Process */
+.process{background:var(--bg-2)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem;counter-reset:s}
+.step{background:#fff;border-radius:var(--radius);padding:2rem 1.8rem;box-shadow:0 2px 0 var(--line);position:relative}
+.step::before{counter-increment:s;content:"0" counter(s);font-family:Montserrat,sans-serif;font-weight:800;font-size:2.6rem;color:var(--green);line-height:1;display:block;margin-bottom:1rem}
+.step h3{font-size:1.2rem;font-weight:800;margin-bottom:.5rem}
+.step p{color:var(--muted)}
+.step:not(:last-child)::after{content:"";position:absolute;top:2.9rem;right:-1.2rem;width:.8rem;height:.8rem;border-top:3px solid var(--green);border-right:3px solid var(--green);transform:rotate(45deg)}
+
+/* Eco */
+.eco-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+.eco-img{border-radius:22px;overflow:hidden;aspect-ratio:5/6;box-shadow:var(--shadow-lg)}
+.eco-img img{width:100%;height:100%;object-fit:cover}
+.checks{list-style:none;margin-top:2rem;display:grid;gap:1rem}
+.checks li{display:flex;gap:.9rem;align-items:flex-start;font-weight:500}
+.checks li i{flex:none;width:28px;height:28px;border-radius:50%;background:var(--green-soft);display:grid;place-items:center;color:var(--green-d);font-style:normal;font-weight:800;font-size:.9rem}
+
+/* About */
+.about{background:var(--navy);color:#dfe6f3}
+.about h2{color:#fff}
+.about .eyebrow{color:#8fe27f}
+.about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:4rem;align-items:center}
+.about p{font-size:1.08rem;margin-top:1rem}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.fact{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:var(--radius);padding:1.5rem}
+.fact b{display:block;font-family:Montserrat,sans-serif;font-size:1.7rem;color:#fff;font-weight:800}
+.fact span{font-size:.92rem;color:#b9c5dc}
+
+/* Quote + contact */
+.contact-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:3rem;align-items:start}
+form{background:#fff;border-radius:22px;padding:2.2rem;box-shadow:var(--shadow-lg);border:1px solid var(--line)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+label{display:block;font-weight:600;font-size:.9rem;margin:0 0 .4rem;color:var(--navy)}
+.f{margin-bottom:1.1rem}
+input,select,textarea{width:100%;font:inherit;padding:.85rem 1rem;border:1.5px solid var(--line);border-radius:12px;background:#fbfcfd;transition:border-color .2s,box-shadow .2s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 4px rgba(47,174,30,.15);background:#fff}
+textarea{min-height:110px;resize:vertical}
+form .btn{width:100%;margin-top:.4rem}
+.form-note{margin-top:1rem;padding:.9rem 1rem;border-radius:12px;background:var(--green-soft);color:var(--green-d);font-weight:600;display:none}
+.form-note.show{display:block}
+.info{display:grid;gap:1rem}
+.info-card{display:flex;gap:1rem;align-items:flex-start;padding:1.3rem 1.4rem;border-radius:var(--radius);background:var(--bg-2)}
+.info-card .ic{flex:none;width:44px;height:44px;border-radius:12px;background:#fff;display:grid;place-items:center;color:var(--green-d);box-shadow:0 2px 6px rgba(19,37,77,.08)}
+.info-card .ic svg{width:22px;height:22px}
+.info-card h3{font-size:1.02rem;font-weight:700;margin-bottom:.2rem}
+.info-card p,.info-card a{color:var(--muted);text-decoration:none}
+.info-card a:hover{color:var(--green-d)}
+.map{border-radius:var(--radius);overflow:hidden;height:220px;border:1px solid var(--line)}
+.map iframe{width:100%;height:100%;border:0;filter:saturate(.85)}
+
+footer{background:#0d1a37;color:#9fb0cf;padding:2.4rem 0 2.6rem;font-size:.92rem}
+.foot{display:flex;justify-content:space-between;gap:1.5rem;flex-wrap:wrap;align-items:center}
+footer .logo{font-size:1.2rem;color:#fff}
+.mobile-call{display:none}
+
+/* Reveal */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.hero .rv{transition-duration:1s}
+.hero-media img{transform:scale(1.08);transition:transform 1.8s cubic-bezier(.2,.7,.2,1)}
+.loaded .hero-media img{transform:scale(1)}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.hero-media img{transform:none;transition:none}html{scroll-behavior:auto}
+}
+
+/* Responsive */
+@media (max-width:1020px){
+  .links{display:none}
+  .burger{display:flex}
+  .menu-open .links{display:flex;position:absolute;top:76px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:#fff;padding:.5rem 20px 1.4rem;border-bottom:1px solid var(--line);box-shadow:0 20px 30px rgba(19,37,77,.1)}
+  .menu-open .links a:not(.btn){padding:1rem 0;border-bottom:1px solid var(--line)}
+  .menu-open .links .btn{margin-top:1rem}
+  .menu-open .links .lang{align-self:flex-start;margin-top:1rem}
+  .strip ul{grid-template-columns:1fr 1fr}
+  .services{grid-template-columns:1fr 1fr}
+  .eco-grid,.about-grid,.contact-grid{grid-template-columns:1fr;gap:2.5rem}
+  .eco-img{aspect-ratio:16/10}
+}
+@media (max-width:760px){
+  .hero-grid{display:block;min-height:0}
+  .hero-text{padding:2.6rem 0 2rem}
+  .hero h1{font-size:2.45rem}
+  .hero p{font-size:1.05rem}
+  .hero-ctas .btn{flex:1 1 100%}
+  .hero-media{position:relative;inset:auto;height:340px}
+  .hero-media::before{background:linear-gradient(180deg,#fff 0%,rgba(255,255,255,0) 22%)}
+  .hero-badge{right:1rem;bottom:1rem}
+  section.block{padding:4.5rem 0}
+  .services,.steps{grid-template-columns:1fr}
+  .step:not(:last-child)::after{display:none}
+  .strip ul{grid-template-columns:1fr;gap:.7rem}
+  .row{grid-template-columns:1fr}
+  form{padding:1.5rem}
+  .facts{grid-template-columns:1fr 1fr}
+  .mobile-call{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:60;box-shadow:0 12px 30px rgba(19,37,77,.3)}
+  footer{padding-bottom:6rem}
 }
 </style>
 </head>
 <body>
-<header><div class="wrap nav">
-<div class="logo">Grün <span>Reinigung GmbH</span></div>
-<a class="call" href="tel:+41442230728">044 223 07 28</a>
-</div></header>
 
-<div class="hero"><div class="wrap">
-<h1>Saubere Büros, Praxen und Liegenschaften in Zürich</h1>
-<p>Büroreinigung, Praxisreinigung, Fensterreinigung und Hauswartung – mit umweltfreundlichen Produkten und Methoden.</p>
-<div class="btns"><a class="btn w" href="#offerte">Offerte anfragen</a><a class="btn o" href="tel:+41442230728">Jetzt anrufen</a></div>
-</div></div>
+<header id="top">
+  <div class="wrap nav">
+    <a class="logo" href="#top"><span>Grün</span> Reinigung GmbH</a>
+    <nav class="links" id="links">
+      <a href="#leistungen" data-i18n="nav1">Leistungen</a>
+      <a href="#ablauf" data-i18n="nav2">Ablauf</a>
+      <a href="#ueber-uns" data-i18n="nav3">Über uns</a>
+      <a href="#kontakt" data-i18n="nav4">Kontakt</a>
+      <div class="lang" role="group" aria-label="Sprache"><button type="button" data-lang="de" class="on">DE</button><button type="button" data-lang="sq">SQ</button></div>
+      <a class="btn btn-navy" href="#kontakt" data-i18n="cta">Kontakt aufnehmen</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Menü" aria-expanded="false"><span></span></button>
+  </div>
+</header>
 
-<section><div class="wrap">
-<h2>Unsere Dienstleistungen</h2>
-<p class="lead">Alles auf einen Blick – damit Sie schnell sehen, was wir für Sie übernehmen.</p>
-<div class="grid">
-<div class="card"><div class="ic">B</div><h3>Büroreinigung</h3><p>Regelmässige Reinigung von Büros und Geschäftsräumen.</p></div>
-<div class="card"><div class="ic">P</div><h3>Praxisreinigung</h3><p>Sorgfältige Reinigung für Arzt- und Therapiepraxen.</p></div>
-<div class="card"><div class="ic">F</div><h3>Fensterreinigung</h3><p>Streifenfreie Fenster für Büro, Praxis und Liegenschaft.</p></div>
-<div class="card"><div class="ic">H</div><h3>Hauswartung</h3><p>Zuverlässige Betreuung Ihrer Liegenschaft.</p></div>
-<div class="card"><div class="ic">U</div><h3>Unterhaltsreinigung</h3><p>Laufende Reinigung nach einem festen Plan.</p></div>
-<div class="card"><div class="ic">S</div><h3>Spezialreinigung</h3><p>Für besondere Fälle und anspruchsvolle Flächen.</p></div>
+<main>
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <span class="eyebrow rv" data-i18n="heroEye">Reinigung &amp; Hauswartung in Zürich</span>
+      <h1 class="rv" data-i18n="heroH">Zuverlässiger Service, ohne Umwege</h1>
+      <p class="rv" data-i18n="heroP">Büros, Arztpraxen, Fenster und Liegenschaften – sauber gereinigt mit umweltfreundlichen Produkten. Unsere Leistungen und der direkte Weg zu uns.</p>
+      <div class="hero-ctas rv">
+        <a class="btn btn-green" href="#kontakt" data-i18n="cta">Kontakt aufnehmen</a>
+        <a class="btn btn-ghost" href="tel:+41442230728"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>044 223 07 28</a>
+      </div>
+    </div>
+  </div>
+  <div class="hero-media">
+    <img src="https://images.unsplash.com/photo-1781637590564-01c65dbf2039?w=1600&q=75&auto=format&fit=crop" alt="Reinigungskraft saugt den Teppich in einem modernen Büro" fetchpriority="high">
+    <div class="hero-badge"><div><b>4.4</b></div><div><div class="stars">★★★★★</div><small data-i18n="badge">Bewertung auf Google</small></div></div>
+  </div>
+</section>
+
+<div class="strip">
+  <ul class="wrap">
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-6 8-12a8 8 0 0 0-16 0c0 6 8 12 8 12z"/><circle cx="12" cy="10" r="3"/></svg><span data-i18n="s1">Sitz an der Europaallee, Zürich</span></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10z"/><path d="M2 21c0-3 1.9-5.4 5.8-6.4"/></svg><span data-i18n="s2">Umweltfreundliche Produkte</span></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span data-i18n="s3">Mo–Fr 08:00–18:00</span></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="s4">Offerte schnell &amp; unverbindlich</span></li>
+  </ul>
 </div>
-</div></section>
 
-<section class="eco"><div class="wrap row">
-<div><h2>Umweltfreundlich reinigen</h2>
-<p class="lead">Wir setzen auf umweltfreundliche Produkte und Methoden – gut für Ihre Räume, Ihre Mitarbeitenden und die Umwelt.</p></div>
-<ul>
-<li>Umweltfreundliche Reinigungsmittel</li>
-<li>Schonende Methoden für empfindliche Flächen</li>
-<li>Geeignet für Büros, Praxen und Wohnliegenschaften</li>
-</ul>
-</div></section>
+<section class="block" id="leistungen">
+  <div class="wrap">
+    <div class="head rv">
+      <div><span class="eyebrow" data-i18n="svcEye">Was wir übernehmen</span><h2 data-i18n="svcH">Unsere Leistungen</h2></div>
+      <p class="lead" data-i18n="svcP">Alles auf einen Blick – damit Sie schnell sehen, wofür Sie uns anfragen können.</p>
+    </div>
+    <div class="services">
+      <article class="svc rv"><div class="svc-img"><img loading="lazy" src="https://images.unsplash.com/photo-1577412647305-991150c7d163?w=800&q=72&auto=format&fit=crop" alt="Helles Grossraumbüro"></div>
+        <div class="svc-card"><h3 data-i18n="t1">Büroreinigung</h3><p data-i18n="d1">Regelmässige Reinigung von Büros und Geschäftsräumen – vor oder nach Ihren Arbeitszeiten.</p></div></article>
+      <article class="svc rv"><div class="svc-img"><img loading="lazy" src="https://images.unsplash.com/photo-1669101602108-fa5ba89507ee?w=800&q=72&auto=format&fit=crop" alt="Boden einer Praxis wird gewischt"></div>
+        <div class="svc-card"><h3 data-i18n="t2">Praxisreinigung</h3><p data-i18n="d2">Sorgfältige Reinigung für Arzt- und Therapiepraxen, wo Hygiene besonders zählt.</p></div></article>
+      <article class="svc rv"><div class="svc-img"><img loading="lazy" src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=800&q=72&auto=format&fit=crop" alt="Fenster wird gereinigt"></div>
+        <div class="svc-card"><h3 data-i18n="t3">Fensterreinigung</h3><p data-i18n="d3">Streifenfreie Fenster für Büro, Praxis und Liegenschaft – innen und aussen.</p></div></article>
+      <article class="svc rv"><div class="svc-img"><img loading="lazy" src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=800&q=72&auto=format&fit=crop" alt="Gepflegter Gang mit Glastüren"></div>
+        <div class="svc-card"><h3 data-i18n="t4">Hauswartung</h3><p data-i18n="d4">Zuverlässige Betreuung Ihrer Liegenschaft – Treppenhaus, Umgebung und Kontrolle.</p></div></article>
+      <article class="svc rv"><div class="svc-img"><img loading="lazy" src="https://images.unsplash.com/photo-1740657254989-42fe9c3b8cce?w=800&q=72&auto=format&fit=crop" alt="Boden wird nass gereinigt"></div>
+        <div class="svc-card"><h3 data-i18n="t5">Unterhaltsreinigung</h3><p data-i18n="d5">Laufende Reinigung nach einem festen Plan – Sie müssen sich um nichts kümmern.</p></div></article>
+      <article class="svc rv"><div class="svc-img"><img loading="lazy" src="https://images.unsplash.com/photo-1585421514284-efb74c2b69ba?w=800&q=72&auto=format&fit=crop" alt="Oberfläche wird mit Handschuhen gereinigt"></div>
+        <div class="svc-card"><h3 data-i18n="t6">Spezialreinigung</h3><p data-i18n="d6">Für besondere Fälle und anspruchsvolle Flächen – sprechen Sie uns einfach an.</p></div></article>
+    </div>
+  </div>
+</section>
 
-<section id="offerte"><div class="wrap">
-<h2>Offerte anfragen</h2>
-<p class="lead">Ein paar Angaben genügen – wir melden uns mit einem Angebot.</p>
-<form class="form" onsubmit="return false">
-<label>Art der Reinigung<select><option>Büroreinigung</option><option>Praxisreinigung</option><option>Fensterreinigung</option><option>Hauswartung</option><option>Spezialreinigung</option></select></label>
-<label>Fläche / Objekt<input></label>
-<label>Name<input></label>
-<label>Telefon oder E-Mail<input></label>
-<label>Nachricht<textarea rows="3"></textarea></label>
-<button>Anfrage senden</button>
-</form>
-</div></section>
+<section class="block process" id="ablauf">
+  <div class="wrap">
+    <div class="head rv">
+      <div><span class="eyebrow" data-i18n="prEye">So einfach geht's</span><h2 data-i18n="prH">Ablauf in drei Schritten</h2></div>
+      <p class="lead" data-i18n="prP">Von der Anfrage bis zur sauberen Fläche – klar und ohne Umwege.</p>
+    </div>
+    <div class="steps">
+      <div class="step rv"><h3 data-i18n="p1t">Anfrage senden</h3><p data-i18n="p1d">Formular ausfüllen oder anrufen – mit Art der Reinigung und Grösse der Fläche.</p></div>
+      <div class="step rv"><h3 data-i18n="p2t">Offerte erhalten</h3><p data-i18n="p2d">Wir klären Umfang und Termine und senden Ihnen eine klare Offerte.</p></div>
+      <div class="step rv"><h3 data-i18n="p3t">Sauber nach Plan</h3><p data-i18n="p3d">Wir reinigen zuverlässig zu den vereinbarten Zeiten – einmalig oder regelmässig.</p></div>
+    </div>
+  </div>
+</section>
 
-<section style="padding-top:0"><div class="wrap contact">
-<div class="card"><h3>Adresse</h3><p>Europaallee 41<br>8004 Zürich</p></div>
-<div class="card"><h3>Kontakt</h3><p><a href="tel:+41442230728">044 223 07 28</a><br><a href="mailto:info@gruenreinigung.ch">info@gruenreinigung.ch</a></p></div>
-<div class="card"><h3>Öffnungszeiten</h3><p>Montag–Freitag<br>08:00–18:00</p></div>
-</div></section>
+<section class="block">
+  <div class="wrap eco-grid">
+    <div class="eco-img rv"><img loading="lazy" src="https://images.unsplash.com/photo-1624377225030-f0bb343eaa4d?w=900&q=72&auto=format&fit=crop" alt="Umweltfreundliches Reinigungsmittel"></div>
+    <div class="rv">
+      <span class="eyebrow" data-i18n="ecoEye">Grün im Namen – und in der Arbeit</span>
+      <h2 data-i18n="ecoH">Umweltfreundlich reinigen</h2>
+      <p class="lead" style="margin-top:1rem" data-i18n="ecoP">Wir setzen auf umweltfreundliche Produkte und Methoden – gut für Ihre Räume, Ihre Mitarbeitenden und die Umwelt.</p>
+      <ul class="checks">
+        <li><i>✓</i><span data-i18n="c1">Umweltfreundliche Reinigungsmittel</span></li>
+        <li><i>✓</i><span data-i18n="c2">Schonende Methoden für empfindliche Flächen</span></li>
+        <li><i>✓</i><span data-i18n="c3">Geeignet für Büros, Praxen und Wohnliegenschaften</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
 
-<footer><div class="wrap">© 2026 Grün Reinigung GmbH · Europaallee 41 · 8004 Zürich</div></footer>
+<section class="block about" id="ueber-uns">
+  <div class="wrap about-grid">
+    <div class="rv">
+      <span class="eyebrow" data-i18n="abEye">Über uns</span>
+      <h2 data-i18n="abH">Ein Ansprechpartner für Ihre Reinigung</h2>
+      <p data-i18n="abP1">Die Grün Reinigung GmbH reinigt Büros, Praxen und Liegenschaften in Zürich und Umgebung. Seit 2026 wird das Unternehmen von Armend Rrudhani geführt.</p>
+      <p data-i18n="abP2">Sie haben einen festen Ansprechpartner, klare Absprachen und ein Team, das sorgfältig und diskret arbeitet.</p>
+    </div>
+    <div class="facts rv">
+      <div class="fact"><b>6</b><span data-i18n="f1">Leistungen aus einer Hand</span></div>
+      <div class="fact"><b>4.4 ★</b><span data-i18n="f2">Bewertung auf Google</span></div>
+      <div class="fact"><b>8004</b><span data-i18n="f3">Zürich, Europaallee 41</span></div>
+      <div class="fact"><b>Mo–Fr</b><span data-i18n="f4">08:00–18:00 erreichbar</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="kontakt">
+  <div class="wrap">
+    <div class="head rv">
+      <div><span class="eyebrow" data-i18n="kEye">Kontakt</span><h2 data-i18n="kH">Offerte anfragen</h2></div>
+      <p class="lead" data-i18n="kP">Ein paar Angaben genügen – wir melden uns mit einem Angebot.</p>
+    </div>
+    <div class="contact-grid">
+      <form id="quote" class="rv" novalidate>
+        <div class="f"><label for="art" data-i18n="l1">Art der Reinigung</label>
+          <select id="art">
+            <option data-i18n="t1">Büroreinigung</option><option data-i18n="t2">Praxisreinigung</option><option data-i18n="t3">Fensterreinigung</option>
+            <option data-i18n="t4">Hauswartung</option><option data-i18n="t5">Unterhaltsreinigung</option><option data-i18n="t6">Spezialreinigung</option>
+          </select></div>
+        <div class="row">
+          <div class="f"><label for="flaeche" data-i18n="l2">Fläche / Objekt</label><input id="flaeche" data-i18n-ph="ph2" placeholder="z. B. Büro, 180 m²"></div>
+          <div class="f"><label for="ort" data-i18n="l3">Ort</label><input id="ort" data-i18n-ph="ph3" placeholder="z. B. Zürich Kreis 4"></div>
+        </div>
+        <div class="row">
+          <div class="f"><label for="name" data-i18n="l4">Name</label><input id="name" autocomplete="name"></div>
+          <div class="f"><label for="kontakt-f" data-i18n="l5">Telefon oder E-Mail</label><input id="kontakt-f"></div>
+        </div>
+        <div class="f"><label for="msg" data-i18n="l6">Nachricht</label><textarea id="msg" data-i18n-ph="ph6" placeholder="Wie oft, ab wann, besondere Wünsche …"></textarea></div>
+        <button class="btn btn-green" type="submit" data-i18n="send">Anfrage senden</button>
+        <div class="form-note" id="note" data-i18n="note">Entwurf: Auf der fertigen Website wird die Anfrage direkt an info@gruenreinigung.ch gesendet.</div>
+      </form>
+      <div class="info rv">
+        <div class="info-card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></div>
+          <div><h3 data-i18n="i1">Telefon</h3><a href="tel:+41442230728">044 223 07 28</a></div></div>
+        <div class="info-card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg></div>
+          <div><h3>E-Mail</h3><a href="mailto:info@gruenreinigung.ch">info@gruenreinigung.ch</a></div></div>
+        <div class="info-card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-6 8-12a8 8 0 0 0-16 0c0 6 8 12 8 12z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <div><h3 data-i18n="i3">Adresse</h3><p>Europaallee 41<br>8004 Zürich</p></div></div>
+        <div class="info-card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+          <div><h3 data-i18n="i4">Öffnungszeiten</h3><p data-i18n="i4d">Montag–Freitag, 08:00–18:00</p></div></div>
+        <div class="map"><iframe title="Karte Europaallee 41, Zürich" loading="lazy" src="https://maps.google.com/maps?q=Europaallee%2041%2C%208004%20Z%C3%BCrich&z=15&output=embed"></iframe></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <a class="logo" href="#top"><span style="color:#7fdc6f">Grün</span> Reinigung GmbH</a>
+    <span>© 2026 Grün Reinigung GmbH · Europaallee 41 · 8004 Zürich</span>
+  </div>
+</footer>
+
+<a class="btn btn-green mobile-call" href="tel:+41442230728"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span data-i18n="call">Jetzt anrufen</span></a>
+
+<script>
+(function(){
+  var SQ={
+    nav1:"Shërbimet",nav2:"Si punojmë",nav3:"Rreth nesh",nav4:"Kontakti",cta:"Na kontaktoni",
+    heroEye:"Pastrim dhe kujdes për ndërtesa në Zürich",heroH:"Shërbim i besueshëm, pa komplikime",
+    heroP:"Zyra, praktika mjekësore, dritare dhe ndërtesa – të pastruara me kujdes me produkte miqësore me mjedisin. Shërbimet tona dhe rruga e drejtpërdrejtë te ne.",
+    badge:"Vlerësimi në Google",s1:"Selia në Europaallee, Zürich",s2:"Produkte miqësore me mjedisin",s3:"E hënë–e premte 08:00–18:00",s4:"Ofertë e shpejtë, pa obligim",
+    svcEye:"Çka marrim përsipër",svcH:"Shërbimet tona",svcP:"Gjithçka në një vend – që ta shihni shpejt për çka mund të na kërkoni.",
+    t1:"Pastrim zyrash",d1:"Pastrim i rregullt i zyrave dhe lokaleve të punës – para ose pas orarit tuaj.",
+    t2:"Pastrim praktikash mjekësore",d2:"Pastrim i kujdesshëm për praktika mjekësore e terapeutike, ku higjiena ka rëndësi të veçantë.",
+    t3:"Pastrim dritaresh",d3:"Dritare pa njolla për zyrë, praktikë dhe ndërtesë – brenda dhe jashtë.",
+    t4:"Kujdes për ndërtesën (Hauswartung)",d4:"Kujdes i besueshëm për ndërtesën tuaj – shkallët, ambienti përreth dhe kontrolli.",
+    t5:"Pastrim i rregullt",d5:"Pastrim i vazhdueshëm sipas një plani fiks – ju s'keni pse të merakoseni.",
+    t6:"Pastrime speciale",d6:"Për raste të veçanta dhe sipërfaqe të ndjeshme – na shkruani thjesht.",
+    prEye:"Kaq e thjeshtë",prH:"Si punojmë, në tre hapa",prP:"Nga kërkesa deri te hapësira e pastër – qartë dhe pa komplikime.",
+    p1t:"Dërgoni kërkesën",p1d:"Plotësoni formularin ose na thirrni – me llojin e pastrimit dhe madhësinë e hapësirës.",
+    p2t:"Merrni ofertën",p2d:"Sqarojmë punën dhe terminet dhe ju dërgojmë një ofertë të qartë.",
+    p3t:"E pastër sipas planit",p3d:"Pastrojmë me përpikëri në kohët e dakorduara – një herë ose rregullisht.",
+    ecoEye:"Grün në emër – dhe në punë",ecoH:"Pastrim miqësor me mjedisin",ecoP:"Përdorim produkte dhe metoda miqësore me mjedisin – mirë për hapësirat tuaja, punonjësit tuaj dhe natyrën.",
+    c1:"Mjete pastrimi miqësore me mjedisin",c2:"Metoda të buta për sipërfaqe të ndjeshme",c3:"Të përshtatshme për zyra, praktika dhe ndërtesa banimi",
+    abEye:"Rreth nesh",abH:"Një person kontakti për pastrimin tuaj",
+    abP1:"Grün Reinigung GmbH pastron zyra, praktika dhe ndërtesa në Zürich dhe rrethinë. Që nga viti 2026 firmën e udhëheq Armend Rrudhani.",
+    abP2:"Keni një person kontakti të përhershëm, marrëveshje të qarta dhe një ekip që punon me kujdes dhe diskrecion.",
+    f1:"Shërbime nga një dorë",f2:"Vlerësimi në Google",f3:"Zürich, Europaallee 41",f4:"08:00–18:00 në dispozicion",
+    kEye:"Kontakti",kH:"Kërkoni ofertë",kP:"Mjaftojnë disa të dhëna – ju lajmërohemi me ofertë.",
+    l1:"Lloji i pastrimit",l2:"Hapësira / objekti",l3:"Vendi",l4:"Emri",l5:"Telefoni ose emaili",l6:"Mesazhi",
+    ph2:"p.sh. zyrë, 180 m²",ph3:"p.sh. Zürich Kreis 4",ph6:"Sa shpesh, prej kur, dëshira të veçanta …",
+    send:"Dërgo kërkesën",note:"Draft: në faqen përfundimtare kërkesa dërgohet direkt te info@gruenreinigung.ch.",
+    i1:"Telefoni",i3:"Adresa",i4:"Orari",i4d:"E hënë–e premte, 08:00–18:00",call:"Thirrni tani"
+  };
+  var nodes=[].slice.call(document.querySelectorAll('[data-i18n]'));
+  var phs=[].slice.call(document.querySelectorAll('[data-i18n-ph]'));
+  nodes.forEach(function(n){n.dataset.de=n.innerHTML;});
+  phs.forEach(function(n){n.dataset.dePh=n.placeholder;});
+  function setLang(l){
+    nodes.forEach(function(n){var k=n.dataset.i18n;n.innerHTML=(l==='sq'&&SQ[k])?SQ[k]:n.dataset.de;});
+    phs.forEach(function(n){var k=n.dataset.i18nPh;n.placeholder=(l==='sq'&&SQ[k])?SQ[k]:n.dataset.dePh;});
+    document.documentElement.lang=l;
+    [].forEach.call(document.querySelectorAll('[data-lang]'),function(b){b.classList.toggle('on',b.dataset.lang===l);});
+  }
+  [].forEach.call(document.querySelectorAll('[data-lang]'),function(b){b.addEventListener('click',function(){setLang(b.dataset.lang);});});
+
+  var head=document.querySelector('header'),burger=document.getElementById('burger');
+  burger.addEventListener('click',function(){var o=head.classList.toggle('menu-open');burger.setAttribute('aria-expanded',o);});
+  [].forEach.call(document.querySelectorAll('#links a'),function(a){a.addEventListener('click',function(){head.classList.remove('menu-open');burger.setAttribute('aria-expanded',false);});});
+  addEventListener('scroll',function(){head.classList.toggle('scrolled',scrollY>10);},{passive:true});
+
+  document.getElementById('quote').addEventListener('submit',function(e){e.preventDefault();document.getElementById('note').classList.add('show');});
+
+  var rv=[].slice.call(document.querySelectorAll('.rv'));
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}
+});},{rootMargin:'0px 0px -8% 0px'});
+    rv.forEach(function(el){
+      var sib=el.parentElement?[].slice.call(el.parentElement.children).filter(function(c){return c.classList.contains('rv');}):[];
+      var i=sib.indexOf(el);el.style.transitionDelay=(i>0?Math.min(i,5)*90:0)+'ms';io.observe(el);
+    });
+  } else rv.forEach(function(el){el.classList.add('in');});
+  requestAnimationFrame(function(){document.body.classList.add('loaded');});
+})();
+</script>
 </body>
 </html>
