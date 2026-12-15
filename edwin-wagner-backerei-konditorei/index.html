@@ -1,109 +1,321 @@
 <!DOCTYPE html>
-<html lang="de-CH">
+<html lang="de">
 <head>
 <meta name="robots" content="noindex, nofollow">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Edwin Wagner Bäckerei-Konditorei – Zürich</title>
+<meta name="description" content="Familienbetrieb seit 1977 an der Zweierstrasse in Zürich. Brot aus Schweizer Mehl, mit langer Teigführung gebacken.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--cream:#f7efe3;--paper:#fffaf2;--brown:#3b2417;--rust:#a8442a;--muted:#6f5a4b;--line:#e4d5c2}
+:root{--paper:#fbf6ee;--cream:#f4ebdd;--card:#f8f1e6;--ink:#3a2316;--muted:#6e5646;--rust:#a8432a;--rust-d:#8e3620;--line:#e2d3bf}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Georgia,"Times New Roman",serif;background:var(--paper);color:var(--brown);line-height:1.6}
+html{scroll-behavior:smooth}
+body{font-family:Inter,Arial,sans-serif;background:var(--paper);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
 a{color:inherit}
-header{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line)}
-.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
-.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
-.logo{font-size:1.25rem;line-height:1.15;font-weight:700}
-nav{display:flex;gap:22px;font-family:Arial,sans-serif;font-size:.93rem}
-nav a{text-decoration:none}
-.btn{display:inline-block;background:var(--rust);color:#fff;text-decoration:none;font-family:Arial,sans-serif;font-size:.95rem;padding:11px 20px;border-radius:6px}
-.btn.ghost{background:transparent;color:var(--rust);border:1px solid var(--rust)}
-.hero{background:linear-gradient(135deg,#ead7bd 0%,#d8b48a 55%,#b9804f 100%);padding:84px 0 76px}
-.hero h1{font-size:clamp(2.3rem,6vw,3.8rem);line-height:1.08;max-width:12ch}
-.hero p{font-family:Arial,sans-serif;font-size:1.08rem;max-width:46ch;margin:18px 0 26px;color:#4a2f1f}
-.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
-section{padding:64px 0}
-h2{font-size:2rem;margin-bottom:8px}
-.lead{font-family:Arial,sans-serif;color:var(--muted);max-width:60ch;margin-bottom:30px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
-.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:22px}
-.card .sw{height:8px;width:48px;border-radius:4px;background:var(--rust);margin-bottom:14px}
-.card h3{font-size:1.15rem;margin-bottom:6px}
-.card p{font-family:Arial,sans-serif;font-size:.93rem;color:var(--muted)}
+.serif{font-family:"Source Serif 4",Georgia,serif}
+.wrap{max-width:1180px;margin:0 auto;padding:0 32px}
+
+/* Header – wie im Entwurf */
+header{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:24px;height:86px}
+.logo{font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:1.55rem;line-height:1.08;text-decoration:none;letter-spacing:-.01em}
+.logo span{display:block}
+nav{display:flex;gap:42px;font-size:1rem}
+nav a{text-decoration:none;transition:color .2s}
+nav a:hover{color:var(--rust)}
+.btn{display:inline-block;background:var(--rust);color:#fff;text-decoration:none;font-weight:500;font-size:1rem;padding:12px 26px;border-radius:7px;border:0;cursor:pointer;transition:background .2s,transform .2s}
+.btn:hover{background:var(--rust-d);transform:translateY(-1px)}
+.burger{display:none;background:none;border:0;cursor:pointer;padding:8px}
+.burger i{display:block;width:26px;height:2px;background:var(--ink);margin:6px 0;border-radius:2px}
+
+/* Hero – Bild links, Text rechts */
+.hero{position:relative;background:var(--cream);overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:58% 42%;min-height:560px}
+.hero-img{position:relative}
+.hero-img img{width:100%;height:100%;object-fit:cover}
+.hero-img:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(244,235,221,0) 60%,var(--cream) 100%)}
+.hero-text{display:flex;flex-direction:column;justify-content:center;padding:56px 48px 56px 28px}
+.hero h1{font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:clamp(2.6rem,4.6vw,4.3rem);line-height:1.04;letter-spacing:-.02em}
+.rule{width:62px;height:4px;background:var(--rust);border-radius:2px;margin:26px 0 22px}
+.hero p{font-size:1.22rem;color:var(--ink);max-width:30ch;margin-bottom:30px}
+.hero .btn{align-self:flex-start;font-size:1.12rem;padding:15px 38px}
+
+/* Unsere Speisekarte – drei Karten */
+.menu{padding:56px 0 72px;background:var(--paper)}
+.title-lines{display:flex;align-items:center;gap:28px;justify-content:center;margin-bottom:38px}
+.title-lines:before,.title-lines:after{content:"";flex:1;max-width:240px;height:1px;background:var(--rust);opacity:.55}
+.title-lines h2{font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:clamp(1.9rem,3.2vw,2.6rem);letter-spacing:-.01em;white-space:nowrap}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{text-align:center}
+.card .ph{border-radius:14px;overflow:hidden;aspect-ratio:4/3;box-shadow:0 10px 24px -14px rgba(58,35,22,.45)}
+.card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.card:hover .ph img{transform:scale(1.05)}
+.card h3{font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:1.3rem;margin-top:16px}
+.card p{font-size:.95rem;color:var(--muted);margin-top:4px}
+
+/* Weitere Bereiche */
+section.block{padding:76px 0}
 .alt{background:var(--cream)}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:start}
-table{width:100%;border-collapse:collapse;font-family:Arial,sans-serif;font-size:.98rem}
-td{padding:9px 0;border-bottom:1px solid var(--line)}
-td:last-child{text-align:right}
-.note{font-family:Arial,sans-serif;font-size:.95rem;color:var(--muted);margin:14px 0 20px}
-.box{background:#fff;border:1px solid var(--line);border-radius:10px;padding:26px}
-.box ul{font-family:Arial,sans-serif;margin:12px 0 20px 18px;color:var(--muted)}
-footer{background:var(--brown);color:#f3e6d6;padding:34px 0;font-family:Arial,sans-serif;font-size:.9rem}
-.call{display:none}
-@media(max-width:760px){nav{display:none}.two{grid-template-columns:1fr}.hero{padding:56px 0}
-.call{display:block;position:fixed;left:14px;right:14px;bottom:14px;text-align:center;z-index:9;box-shadow:0 6px 18px rgba(0,0,0,.2)}body{padding-bottom:74px}
+.kicker{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--rust);font-weight:600;margin-bottom:10px}
+h2.h{font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:clamp(1.9rem,3.2vw,2.5rem);line-height:1.12;letter-spacing:-.01em;margin-bottom:16px}
+.lead{color:var(--muted);font-size:1.06rem;max-width:58ch}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.about-img{border-radius:16px;overflow:hidden;aspect-ratio:5/4}
+.about-img img{width:100%;height:100%;object-fit:cover}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px}
+.fact{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px}
+.fact b{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:1.6rem;color:var(--rust);line-height:1.1}
+.fact span{font-size:.88rem;color:var(--muted)}
+.more{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.more span{background:var(--card);border:1px solid var(--line);border-radius:30px;padding:7px 16px;font-size:.92rem}
+
+.hours{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:30px 34px}
+.hours table{width:100%;border-collapse:collapse;font-size:1.02rem}
+.hours td{padding:11px 0;border-bottom:1px solid var(--line)}
+.hours tr:last-child td{border-bottom:0}
+.hours td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.hours tr.today td{color:var(--rust);font-weight:600}
+.closed{color:var(--muted)}
+
+.gastro{display:grid;grid-template-columns:1.05fr .95fr;gap:0;border-radius:18px;overflow:hidden;background:var(--ink);color:#f6ece0}
+.gastro .gi{min-height:420px}
+.gastro .gi img{width:100%;height:100%;object-fit:cover}
+.gastro .gt{padding:48px 46px}
+.gastro .kicker{color:#e9a487}
+.gastro h2.h{color:#fff}
+.gastro ul{list-style:none;margin:18px 0 28px}
+.gastro li{padding:9px 0 9px 28px;position:relative;border-bottom:1px solid rgba(255,255,255,.12)}
+.gastro li:before{content:"";position:absolute;left:0;top:18px;width:14px;height:2px;background:#e9a487}
+
+.gallery{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:220px 220px;gap:14px;margin-top:34px}
+.gallery div{border-radius:14px;overflow:hidden}
+.gallery div:first-child{grid-row:span 2}
+.gallery img{width:100%;height:100%;object-fit:cover;transition:transform .7s}
+.gallery div:hover img{transform:scale(1.05)}
+
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:34px;margin-top:30px}
+form{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:30px}
+label{display:block;font-size:.88rem;font-weight:500;margin:14px 0 6px}
+label:first-child{margin-top:0}
+input,select,textarea{width:100%;font:inherit;font-size:1rem;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--rust);outline-offset:1px;border-color:transparent}
+form .btn{margin-top:20px;width:100%;font-size:1.05rem;padding:14px}
+.formnote{font-size:.85rem;color:var(--muted);margin-top:12px;min-height:1.2em}
+.info p{margin-bottom:10px}
+.info a{text-decoration:none;color:var(--rust);font-weight:500}
+.map{border-radius:16px;overflow:hidden;margin-top:18px;border:1px solid var(--line)}
+.map iframe{display:block;width:100%;height:260px;border:0}
+
+footer{background:var(--ink);color:#e9dccb;padding:36px 0;font-size:.92rem}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.callbar{display:none}
+
+/* Einblenden */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.hero-img img{animation:zoom 1.6s cubic-bezier(.2,.7,.2,1) both}
+@keyframes zoom{from{transform:scale(1.06)}to{transform:scale(1)} }
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.hero-img img{animation:none} }
+
+/* Handy – wie im Entwurf */
+@media (max-width:860px){
+ .wrap{padding:0 20px}
+ .bar{height:72px}
+ .logo{font-size:1.3rem}
+ nav,.bar>.btn{display:none}
+ .burger{display:block}
+ nav.open{display:flex;flex-direction:column;gap:0;position:absolute;top:72px;left:0;right:0;background:var(--paper);border-bottom:1px solid var(--line);padding:8px 20px 16px}
+ nav.open a{padding:12px 0;border-bottom:1px solid var(--line)}
+ .hero-grid{grid-template-columns:1fr;min-height:0}
+ .hero-img{height:300px}
+ .hero-img:after{background:linear-gradient(180deg,rgba(244,235,221,0) 70%,var(--cream) 100%)}
+ .hero-text{padding:24px 22px 40px;text-align:center;align-items:center}
+ .hero h1{margin-bottom:14px}
+ .hero p{margin:0 auto 24px;max-width:30ch;font-size:1.05rem}
+ .rule{display:none}
+ .hero .btn{align-self:center}
+ .title-lines{gap:14px}
+ .title-lines:before,.title-lines:after{max-width:60px}
+ .cards{grid-template-columns:1fr;gap:12px}
+ .card{display:grid;grid-template-columns:46% 1fr;align-items:center;gap:16px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px}
+ .card .ph{border-radius:9px;box-shadow:none}
+ .card h3{margin-top:0;font-size:1.1rem;line-height:1.2}
+ .card p{display:none}
+ .two,.contact,.gastro{grid-template-columns:1fr}
+ .two{gap:30px}
+ .facts{grid-template-columns:1fr 1fr 1fr;gap:8px}
+ .fact{padding:12px}
+ .fact b{font-size:1.25rem}
+ .gastro .gi{min-height:240px}
+ .gastro .gt{padding:32px 24px}
+ .gallery{grid-template-columns:1fr 1fr;grid-template-rows:200px 140px 140px}
+ .gallery div:first-child{grid-column:span 2;grid-row:auto}
+ .hours{padding:22px}
+ section.block{padding:56px 0}
+ .callbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:12px;right:12px;bottom:12px;z-index:30}
+ .callbar a{text-align:center;padding:13px;border-radius:9px;text-decoration:none;font-weight:600;box-shadow:0 8px 20px -6px rgba(0,0,0,.35)}
+ .callbar a:first-child{background:#fff;color:var(--ink)}
+ .callbar a:last-child{background:var(--rust);color:#fff}
+ body{padding-bottom:76px}
 }
 </style>
 </head>
 <body>
-<header><div class="wrap bar">
-<div class="logo">Edwin Wagner<br>Bäckerei-Konditorei</div>
-<nav><a href="#sortiment">Sortiment</a><a href="#zeiten">Öffnungszeiten</a><a href="#gastro">Für Restaurants</a><a href="#kontakt">Kontakt</a></nav>
-<a class="btn" href="tel:+41444639500">Anrufen</a>
-</div></header>
 
-<div class="hero"><div class="wrap">
-<h1>Genuss, der wiederkommen lässt</h1>
-<p>Familienbetrieb seit 1977 an der Zweierstrasse in Zürich. Brot aus Schweizer Mehl, mit langer Teigführung gebacken.</p>
-<div class="cta"><a class="btn" href="#zeiten">Öffnungszeiten</a><a class="btn ghost" href="#gastro">Anfrage für Restaurants</a></div>
-</div></div>
+<header>
+ <div class="wrap bar">
+  <a href="#" class="logo"><span>Edwin Wagner</span><span>Bäckerei-Konditorei</span></a>
+  <nav id="nav">
+   <a href="#speisekarte">Speisekarte</a>
+   <a href="#ueber-uns">Über uns</a>
+   <a href="#galerie">Galerie</a>
+   <a href="#kontakt">Kontakt</a>
+  </nav>
+  <a href="#kontakt" class="btn">Tisch reservieren</a>
+  <button class="burger" aria-label="Menü öffnen" aria-expanded="false" onclick="var n=document.getElementById('nav');n.classList.toggle('open');this.setAttribute('aria-expanded',n.classList.contains('open'))"><i></i><i></i><i></i></button>
+ </div>
+</header>
 
-<section id="sortiment"><div class="wrap">
-<h2>Unser Sortiment</h2>
-<p class="lead">Jeden Tag frisch aus der Backstube – für den Znüni, den Apéro und den Sonntagstisch.</p>
-<div class="grid">
-<div class="card"><div class="sw"></div><h3>Brote und Brötchen</h3><p>Traditionelle Brote und Brötchen aus Schweizer Mehl.</p></div>
-<div class="card"><div class="sw"></div><h3>Zopf</h3><p>Der Klassiker fürs Wochenende.</p></div>
-<div class="card"><div class="sw"></div><h3>Gipfeli und süsses Gebäck</h3><p>Für den Morgen und den Kaffee zwischendurch.</p></div>
-<div class="card"><div class="sw"></div><h3>Kuchen und Wähen</h3><p>Aus der Konditorei, süss und saisonal.</p></div>
-<div class="card"><div class="sw"></div><h3>Sandwiches und Canapés</h3><p>Für die Mittagspause und den Apéro.</p></div>
-</div>
-</div></section>
+<main>
+<section class="hero">
+ <div class="hero-grid">
+  <div class="hero-img"><img src="https://images.unsplash.com/photo-1547978059-2639fd612c66?w=1400&q=78&auto=format&fit=crop" alt="Frisch gebackenes Brot aus der Backstube"></div>
+  <div class="hero-text">
+   <h1>Genuss, der wiederkommen lässt</h1>
+   <div class="rule"></div>
+   <p>Speisekarte, Öffnungszeiten und Reservierung auf einen Blick.</p>
+   <a href="#kontakt" class="btn">Tisch reservieren</a>
+  </div>
+ </div>
+</section>
 
-<section id="zeiten" class="alt"><div class="wrap two">
-<div>
-<h2>Öffnungszeiten</h2>
-<table>
-<tr><td>Montag</td><td>05:00 – 18:00</td></tr>
-<tr><td>Dienstag</td><td>05:00 – 13:00</td></tr>
-<tr><td>Mittwoch</td><td>05:00 – 19:00</td></tr>
-<tr><td>Donnerstag – Freitag</td><td>05:00 – 18:00</td></tr>
-<tr><td>Samstag</td><td>05:00 – 12:00</td></tr>
-<tr><td>Sonntag</td><td>geschlossen</td></tr>
-</table>
-</div>
-<div>
-<h2>So finden Sie uns</h2>
-<p class="note">Zweierstrasse 174<br>8003 Zürich</p>
-<a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=Zweierstrasse+174+8003+Z%C3%BCrich">In Google Maps öffnen</a>
-</div>
-</div></section>
+<section class="menu" id="speisekarte">
+ <div class="wrap">
+  <div class="title-lines rv"><h2>Unsere Speisekarte</h2></div>
+  <div class="cards">
+   <div class="card rv"><div class="ph"><img src="https://images.unsplash.com/photo-1586765501019-cbe3973ef8fa?w=800&q=75&auto=format&fit=crop" alt="Zwei frische Brote auf Holz" loading="lazy"></div><div><h3>Traditionelle Brote und Brötchen</h3><p>Aus Schweizer Mehl, mit langer Teigführung.</p></div></div>
+   <div class="card rv"><div class="ph"><img src="https://images.unsplash.com/photo-1747459707229-7b1b7c8367e0?w=800&q=75&auto=format&fit=crop" alt="Frische Gipfeli auf dem Blech" loading="lazy"></div><div><h3>Gipfeli und süsses Gebäck</h3><p>Jeden Morgen frisch aus dem Ofen.</p></div></div>
+   <div class="card rv"><div class="ph"><img src="https://images.unsplash.com/photo-1620980776848-84ac10194945?w=800&q=75&auto=format&fit=crop" alt="Kleine Fruchttörtchen mit Beeren" loading="lazy"></div><div><h3>Kuchen und Wähen</h3><p>Süss und hausgemacht, für zuhause und für Anlässe.</p></div></div>
+  </div>
+ </div>
+</section>
 
-<section id="gastro"><div class="wrap">
-<h2>Für Restaurants und Kantinen</h2>
-<p class="lead">Wir beliefern Restaurants, kleine Betriebe und Firmenkantinen mit Brot und Backwaren.</p>
-<div class="box">
-<strong>Anfrage für eine Belieferung</strong>
-<ul><li>Ihr Betrieb und Standort</li><li>Gewünschte Produkte und Mengen</li><li>Liefertage</li></ul>
-<a class="btn" href="tel:+41444639500">Jetzt anrufen: 044 463 95 00</a>
-</div>
-</div></section>
+<section class="block alt" id="ueber-uns">
+ <div class="wrap two">
+  <div class="rv">
+   <div class="kicker">Über uns</div>
+   <h2 class="h">Seit 1977 an der Zweierstrasse</h2>
+   <p class="lead">Die Bäckerei-Konditorei Wagner ist ein Familienbetrieb. Wir backen mit Schweizer Mehl und geben dem Teig Zeit – mit langer Teigführung, damit Brot und Gebäck Geschmack bekommen.</p>
+   <div class="facts">
+    <div class="fact"><b>1977</b><span>Familienbetrieb</span></div>
+    <div class="fact"><b>100 %</b><span>Schweizer Mehl</span></div>
+    <div class="fact"><b>4,5 ★</b><span>56 Bewertungen</span></div>
+   </div>
+   <div class="more"><span>Zopf</span><span>Sandwiches</span><span>Canapés</span><span>Apéro</span></div>
+  </div>
+  <div class="about-img rv"><img src="https://images.unsplash.com/photo-1549413468-cd78edb7e75c?w=1000&q=75&auto=format&fit=crop" alt="Rustikales Brot auf Jute" loading="lazy"></div>
+ </div>
+</section>
 
-<footer id="kontakt"><div class="wrap">
-<strong>Edwin Wagner Bäckerei-Konditorei</strong><br>
-Zweierstrasse 174, 8003 Zürich · <a href="tel:+41444639500">044 463 95 00</a>
-</div></footer>
+<section class="block" id="oeffnungszeiten">
+ <div class="wrap two">
+  <div class="rv">
+   <div class="kicker">Öffnungszeiten</div>
+   <h2 class="h">Ab 5 Uhr frisch für Sie da</h2>
+   <p class="lead">Der Laden an der Zweierstrasse 174 öffnet jeden Werktag um 5 Uhr. Am Sonntag ist geschlossen.</p>
+  </div>
+  <div class="hours rv">
+   <table id="hours">
+    <tr data-d="1"><td>Montag</td><td>05:00 – 18:00</td></tr>
+    <tr data-d="2"><td>Dienstag</td><td>05:00 – 13:00</td></tr>
+    <tr data-d="3"><td>Mittwoch</td><td>05:00 – 19:00</td></tr>
+    <tr data-d="4"><td>Donnerstag</td><td>05:00 – 18:00</td></tr>
+    <tr data-d="5"><td>Freitag</td><td>05:00 – 18:00</td></tr>
+    <tr data-d="6"><td>Samstag</td><td>05:00 – 12:00</td></tr>
+    <tr data-d="0"><td>Sonntag</td><td class="closed">geschlossen</td></tr>
+   </table>
+  </div>
+ </div>
+</section>
 
-<a class="btn call" href="tel:+41444639500">Anrufen: 044 463 95 00</a>
+<section class="block alt" id="gastronomie">
+ <div class="wrap">
+  <div class="gastro rv">
+   <div class="gi"><img src="https://images.unsplash.com/photo-1556471013-0001958d2f12?w=1100&q=75&auto=format&fit=crop" alt="Brotregal in der Backstube" loading="lazy"></div>
+   <div class="gt">
+    <div class="kicker">Für Restaurants und Kantinen</div>
+    <h2 class="h">Frisches Brot für Ihren Betrieb</h2>
+    <p>Wir beliefern Restaurants, kleine Betriebe und Firmenkantinen in Zürich.</p>
+    <ul>
+     <li>Brot und Brötchen in Ihrer Menge</li>
+     <li>Gipfeli und Gebäck für das Frühstück</li>
+     <li>Sandwiches und Canapés für Anlässe</li>
+    </ul>
+    <a href="#kontakt" class="btn" onclick="document.getElementById('art').value='Anfrage für Restaurants / Kantinen'">Anfrage senden</a>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="block" id="galerie">
+ <div class="wrap">
+  <div class="rv"><div class="kicker">Galerie</div><h2 class="h">Aus unserer Backstube</h2></div>
+  <div class="gallery rv">
+   <div><img src="https://images.unsplash.com/photo-1705972018470-a89eda1c6ce4?w=1000&q=75&auto=format&fit=crop" alt="Auslage mit Gebäck"></div>
+   <div><img src="https://images.unsplash.com/photo-1585478259844-06d7b756b082?w=600&q=75&auto=format&fit=crop" alt="Brot mit Mehlmuster"></div>
+   <div><img src="https://images.unsplash.com/photo-1623334044303-241021148842?w=600&q=75&auto=format&fit=crop" alt="Gipfeli"></div>
+   <div><img src="https://images.unsplash.com/photo-1590301748615-45f6c8a45d12?w=600&q=75&auto=format&fit=crop" alt="Aufgeschnittenes Sauerteigbrot"></div>
+   <div><img src="https://images.unsplash.com/photo-1566698629409-787a68fc5724?w=600&q=75&auto=format&fit=crop" alt="Brote und Brötchen im Korb"></div>
+  </div>
+ </div>
+</section>
+
+<section class="block alt" id="kontakt">
+ <div class="wrap">
+  <div class="rv"><div class="kicker">Kontakt</div><h2 class="h">Reservieren, bestellen oder fragen</h2></div>
+  <div class="contact">
+   <form class="rv" onsubmit="event.preventDefault();document.getElementById('fn').textContent='Danke! (Dies ist eine Demo – die Nachricht wurde nicht versendet.)';">
+    <label for="art">Worum geht es?</label>
+    <select id="art"><option>Tisch reservieren</option><option>Bestellung (Zopf, Kuchen, Apéro)</option><option>Anfrage für Restaurants / Kantinen</option><option>Andere Frage</option></select>
+    <label for="name">Name</label><input id="name" autocomplete="name">
+    <label for="tel">Telefon oder E-Mail</label><input id="tel">
+    <label for="msg">Nachricht</label><textarea id="msg" rows="4"></textarea>
+    <button class="btn" type="submit">Senden</button>
+    <p class="formnote" id="fn" aria-live="polite"></p>
+   </form>
+   <div class="info rv">
+    <p><strong>Edwin Wagner Bäckerei-Konditorei</strong><br>Zweierstrasse 174, 8003 Zürich</p>
+    <p>Telefon: <a href="tel:+41444639500">044 463 95 00</a><br>E-Mail: <a href="mailto:edwinwagner18@yahoo.com">edwinwagner18@yahoo.com</a></p>
+    <p><a href="https://www.google.com/maps/search/?api=1&query=Zweierstrasse+174+8003+Z%C3%BCrich" target="_blank" rel="noopener">In Google Maps öffnen →</a></p>
+    <div class="map"><iframe title="Karte Zweierstrasse 174" loading="lazy" src="https://maps.google.com/maps?q=Zweierstrasse%20174%2C%208003%20Z%C3%BCrich&z=15&output=embed"></iframe></div>
+   </div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <span>© Edwin Wagner Bäckerei-Konditorei · Zweierstrasse 174, 8003 Zürich</span>
+  <span>Entwurf – Bilder sind Platzhalter</span>
+ </div>
+</footer>
+
+<div class="callbar"><a href="tel:+41444639500">Anrufen</a><a href="#kontakt">Tisch reservieren</a></div>
+
+<script>
+(function(){
+ var d=new Date().getDay(),r=document.querySelector('#hours tr[data-d="'+d+'"]');if(r)r.className='today';
+ var els=document.querySelectorAll('.rv');
+ if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return;}
+ var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);} })},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+ els.forEach(function(e){io.observe(e)});
+ document.querySelectorAll('#nav a').forEach(function(a){a.addEventListener('click',function(){document.getElementById('nav').classList.remove('open')})});
+})();
+</script>
 </body>
 </html>
